@@ -1,0 +1,80 @@
+% -----------------------
+% Basic Facts
+% -----------------------
+male(john).
+male(michael).
+male(david).
+male(steve).
+male(paul).
+
+female(mary).
+female(susan).
+female(linda).
+female(anna).
+female(sophia).
+
+parent(john, michael).
+parent(mary, michael).
+parent(john, susan).
+parent(mary, susan).
+
+parent(michael, david).
+parent(linda, david).
+parent(michael, anna).
+parent(linda, anna).
+
+parent(susan, steve).
+parent(paul, steve).
+parent(susan, sophia).
+parent(paul, sophia).
+
+% -----------------------
+% Derived Relationships
+% -----------------------
+
+% Grandparent: X is grandparent of Y if X is parent of Z and Z is parent of Y
+grandparent(X, Y) :-
+    parent(X, Z),
+    parent(Z, Y).
+
+% Sibling: X and Y share at least one parent and are not the same person
+sibling(X, Y) :-
+    parent(P, X),
+    parent(P, Y),
+    X \= Y.
+
+% Cousin: X and Y are cousins if their parents are siblings
+cousin(X, Y) :-
+    parent(P1, X),
+    parent(P2, Y),
+    sibling(P1, P2),
+    X \= Y.
+
+% Descendant: Y is a descendant of X (recursive)
+descendant(Y, X) :-
+    parent(X, Y).
+descendant(Y, X) :-
+    parent(X, Z),
+    descendant(Y, Z).
+
+
+
+Sample Queries
+% 1. Children of John
+parent(john, Child).
+
+% 2. Grandchildren of John
+grandparent(john, Grandchild).
+
+% 3. Siblings of Michael
+sibling(michael, Sibling).
+
+% 4. Cousins of David
+cousin(david, Cousin).
+
+% 5. Descendants of John
+descendant(Descendant, john).
+
+% 6. Check if Steve is a descendant of John
+descendant(steve, john).
+
